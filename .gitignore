@@ -1,4 +1,5 @@
-.env
 ./*.png
 ../*.png
 */__pycache__
+config.bat
+node_modules

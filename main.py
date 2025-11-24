@@ -1,3 +1,5 @@
+import utils.transport
+import utils.session
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
@@ -37,9 +39,9 @@ async def process_excel_endpoint(file: UploadFile = File(...), prompt: str = "An
         }        
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    # finally:
-        # if os.path.exists(temp_file_path):
-            # os.remove(temp_file_path)
+    finally:
+        if os.path.exists(temp_file_path):
+            os.remove(temp_file_path)
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
